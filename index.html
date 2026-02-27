@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ron Luo(罗浩霖)AI作品集</title>
+  <meta name="description" content="Ron (罗浩霖) 的 AI 作品集 — 游戏与应用" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Variables ───────────────────────────────────────────────── */
+    :root {
+      --cyan:    #00f5ff;
+      --purple:  #bf00ff;
+      --pink:    #ff006e;
+      --blue:    #0080ff;
+      --bg:      #07071a;
+      --card-bg: rgba(255,255,255,0.035);
+      --card-border: rgba(0,245,255,0.18);
+      --text:    #e8eaf6;
+      --muted:   rgba(232,234,246,0.55);
+    }
+
+    /* ─── Reset ───────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans SC', 'Rajdhani', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── Vanta Background ────────────────────────────────────────── */
+    #vanta-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+
+    /* Subtle noise grain overlay */
+    #vanta-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* dark vignette */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(7,7,26,0.75) 100%);
+      pointer-events: none;
+    }
+
+    /* ─── Main Content ────────────────────────────────────────────── */
+    .content {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* ─── HERO ────────────────────────────────────────────────────── */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 80px 0 60px;
+      gap: 0;
+    }
+
+    /* Avatar */
+    .avatar-wrapper {
+      position: relative;
+      width: 130px;
+      height: 130px;
+      margin-bottom: 32px;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-12px); }
+    }
+
+    .avatar-ring {
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: conic-gradient(var(--cyan), var(--purple), var(--pink), var(--cyan));
+      animation: spin-ring 4s linear infinite;
+      filter: blur(2px);
+    }
+    @keyframes spin-ring {
+      to { transform: rotate(360deg); }
+    }
+
+    .avatar-inner {
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+    .avatar-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Name / Glitch */
+    .hero-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      margin-bottom: 10px;
+      position: relative;
+      /* neon gradient */
+      background: linear-gradient(90deg, var(--cyan) 0%, var(--purple) 50%, var(--pink) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradient-flow 4s linear infinite;
+    }
+    @keyframes gradient-flow {
+      to { background-position: 200% center; }
+    }
+
+    /* Glitch layers */
+    .hero-name::before,
+    .hero-name::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      background: inherit;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-name::before {
+      animation: glitch-a 3.5s steps(1) infinite;
+      opacity: 0.7;
+    }
+    .hero-name::after {
+      animation: glitch-b 3.5s steps(1) infinite;
+      opacity: 0.5;
+    }
+
+    @keyframes glitch-a {
+      0%,82%,90%,100% { clip-path: inset(50% 0 30% 0); transform: translate(-3px, 0); }
+      84%   { clip-path: inset(10% 0 70% 0); transform: translate(3px,  0); }
+      86%   { clip-path: inset(80% 0  5% 0); transform: translate(-3px, 0); }
+      88%   { clip-path: inset(40% 0 40% 0); transform: translate(3px,  0); }
+    }
+    @keyframes glitch-b {
+      0%,78%,88%,100% { clip-path: inset(20% 0 60% 0); transform: translate(3px, 0); }
+      80%   { clip-path: inset(65% 0 10% 0); transform: translate(-3px, 0); }
+      82%   { clip-path: inset(30% 0 50% 0); transform: translate(4px,  0); }
+      86%   { clip-path: inset(5%  0 85% 0); transform: translate(-4px, 0); }
+    }
+
+    .hero-subtitle {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(0.75rem, 2vw, 1rem);
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .hero-welcome {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--text);
+      opacity: 0.85;
+      margin-bottom: 28px;
+      font-weight: 300;
+    }
+
+    .email-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 24px;
+      border: 1px solid var(--cyan);
+      border-radius: 40px;
+      font-size: 0.9rem;
+      color: var(--cyan);
+      background: rgba(0,245,255,0.05);
+      transition: all 0.3s ease;
+      box-shadow: 0 0 12px rgba(0,245,255,0.15);
+      letter-spacing: 0.02em;
+    }
+    .email-btn:hover {
+      background: rgba(0,245,255,0.12);
+      box-shadow: 0 0 28px rgba(0,245,255,0.45), inset 0 0 12px rgba(0,245,255,0.1);
+      transform: translateY(-2px);
+    }
+    .email-icon { font-size: 1rem; }
+
+    /* ─── Section ─────────────────────────────────────────────────── */
+    .section {
+      margin-top: 64px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--card-border), transparent);
+    }
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text);
+      white-space: nowrap;
+      text-shadow: 0 0 20px rgba(0,245,255,0.4);
+    }
+
+    /* ─── Cards Grid ──────────────────────────────────────────────── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 28px 24px 22px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(.22,1,.36,1),
+                  box-shadow 0.35s ease,
+                  border-color 0.35s ease;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    .card.visible {
+      animation: card-enter 0.6s cubic-bezier(.22,1,.36,1) forwards;
+    }
+    @keyframes card-enter {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Top shimmer line */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      transition: left 0.5s ease;
+      pointer-events: none;
+    }
+    .card:hover::before { left: 140%; }
+
+    /* Glow blob */
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 16px;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: transparent;
+      box-shadow: 0 0 0 1px var(--card-glow, var(--cyan));
+      pointer-events: none;
+    }
+    .card:hover::after { opacity: 1; }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 12px 48px var(--card-glow-shadow, rgba(0,245,255,0.25)),
+                  0 0 0 1px var(--card-border-h, rgba(0,245,255,0.4));
+      border-color: var(--card-border-h, rgba(0,245,255,0.4));
+    }
+
+    /* Card variants */
+    .card.game {
+      --card-glow: rgba(0,245,255,0.6);
+      --card-glow-shadow: rgba(0,245,255,0.25);
+      --card-border-h: rgba(0,245,255,0.45);
+      --icon-color: var(--cyan);
+    }
+    .card.app {
+      --card-glow: rgba(191,0,255,0.6);
+      --card-glow-shadow: rgba(191,0,255,0.25);
+      --card-border-h: rgba(191,0,255,0.45);
+      --icon-color: var(--purple);
+    }
+
+    .card-icon {
+      font-size: 2.4rem;
+      margin-bottom: 14px;
+      display: block;
+      filter: drop-shadow(0 0 8px var(--icon-color, var(--cyan)));
+    }
+
+    .card-title {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      min-height: 42px;
+    }
+
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: all 0.25s ease;
+      font-family: 'Rajdhani', sans-serif;
+    }
+    .card.game .card-btn {
+      background: linear-gradient(135deg, rgba(0,245,255,0.15), rgba(0,245,255,0.05));
+      border: 1px solid rgba(0,245,255,0.4);
+      color: var(--cyan);
+    }
+    .card.game .card-btn:hover {
+      background: linear-gradient(135deg, rgba(0,245,255,0.3), rgba(0,245,255,0.1));
+      box-shadow: 0 0 20px rgba(0,245,255,0.4);
+    }
+    .card.app .card-btn {
+      background: linear-gradient(135deg, rgba(191,0,255,0.15), rgba(191,0,255,0.05));
+      border: 1px solid rgba(191,0,255,0.4);
+      color: var(--purple);
+    }
+    .card.app .card-btn:hover {
+      background: linear-gradient(135deg, rgba(191,0,255,0.3), rgba(191,0,255,0.1));
+      box-shadow: 0 0 20px rgba(191,0,255,0.4);
+    }
+
+    .btn-arrow {
+      font-size: 0.9rem;
+      transition: transform 0.25s ease;
+    }
+    .card-btn:hover .btn-arrow {
+      transform: translateX(3px);
+    }
+
+    /* ─── Footer ──────────────────────────────────────────────────── */
+    .footer {
+      margin-top: 80px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      padding-bottom: 20px;
+    }
+    .footer span {
+      color: var(--cyan);
+    }
+
+    /* ─── Responsive ─────────────────────────────────────────────── */
+    @media (max-width: 640px) {
+      .hero { padding: 60px 0 40px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .section-title { font-size: 0.9rem; letter-spacing: 0.06em; }
+      .avatar-wrapper { width: 110px; height: 110px; }
+    }
+
+    @media (min-width: 641px) and (max-width: 900px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ─── Scrollbar ───────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(var(--cyan), var(--purple));
+      border-radius: 3px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Vanta Background -->
+  <div id="vanta-bg"></div>
+  <div class="vignette"></div>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <!-- ── Hero ── -->
+    <header class="hero">
+      <div class="avatar-wrapper">
+        <div class="avatar-ring"></div>
+        <div class="avatar-inner">
+          <img
+            class="avatar-img"
+            src="avatar.jpg"
+            alt="Ron 头像"
+            onerror="this.style.display='none'; document.querySelector('.avatar-fallback').style.display='flex';"
+          />
+          <div class="avatar-fallback">RL</div>
+        </div>
+      </div>
+
+      <h1 class="hero-name" data-text="Ron Luo(罗浩霖)AI作品集">Ron Luo(罗浩霖)AI作品集</h1>
+      <p class="hero-subtitle">AI Portfolio</p>
+      <p class="hero-welcome">欢迎和我一起玩 AI&nbsp;~~</p>
+      <a href="mailto:haolin0614@gmail.com" class="email-btn">
+        <span class="email-icon">✉</span>
+        haolin0614@gmail.com
+      </a>
+    </header>
+
+    <!-- ── AI 游戏 ── -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-line"></div>
+        <h2 class="section-title">🎮 我的 AI 游戏</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="cards-grid">
+
+        <div class="card game">
+          <span class="card-icon">🔢</span>
+          <h3 class="card-title">数块消除游戏</h3>
+          <p class="card-desc">AI 驱动的数字消除益智游戏，考验逻辑与策略思维</p>
+          <a href="https://numgame.haolinluo.com/" target="_blank" rel="noopener" class="card-btn">
+            立即挑战 <span class="btn-arrow">→</span>
+          </a>
+        </div>
+
+        <div class="card game">
+          <span class="card-icon">🃏</span>
+          <h3 class="card-title">疯狂 8 点游戏</h3>
+          <p class="card-desc">经典纸牌游戏的 AI 加强版，随机出牌挑战你的反应力</p>
+          <a href="https://crazy8.haolinluo.com/" target="_blank" rel="noopener" class="card-btn">
+            立即挑战 <span class="btn-arrow">→</span>
+          </a>
+        </div>
+
+        <div class="card game">
+          <span class="card-icon">🚀</span>
+          <h3 class="card-title">新星防御游戏</h3>
+          <p class="card-desc">AI 辅助的星际防御射击游戏，守护你的星球基地</p>
+          <a href="https://ai.haolinluo.com/" target="_blank" rel="noopener" class="card-btn">
+            立即挑战 <span class="btn-arrow">→</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── AI 应用 ── -->
+    <section class="section">
+      <div class="section-header">
+        <div class="section-line"></div>
+        <h2 class="section-title">🤖 我的 AI 应用</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="cards-grid">
+
+        <div class="card app">
+          <span class="card-icon">📸</span>
+          <h3 class="card-title">摄影作品解析</h3>
+          <p class="card-desc">AI 智能解析你的摄影作品，提供构图、光线、色彩等专业点评</p>
+          <a href="https://photoanalysis.haolinluo.com/" target="_blank" rel="noopener" class="card-btn">
+            前往使用 <span class="btn-arrow">→</span>
+          </a>
+        </div>
+
+        <div class="card app">
+          <span class="card-icon">📚</span>
+          <h3 class="card-title">英语单词学习</h3>
+          <p class="card-desc">AI 个性化英语单词记忆系统，科学间隔复习，高效提升词汇量</p>
+          <a href="https://card.haolinluo.com/" target="_blank" rel="noopener" class="card-btn">
+            前往使用 <span class="btn-arrow">→</span>
+          </a>
+        </div>
+
+        <div class="card app">
+          <span class="card-icon">⌨️</span>
+          <h3 class="card-title">输入法练习</h3>
+          <p class="card-desc">专为中文输入法设计的速度训练工具，快速提升打字效率</p>
+          <a href="https://input.haolinluo.com/" target="_blank" rel="noopener" class="card-btn">
+            前往使用 <span class="btn-arrow">→</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© 2026 &nbsp;Ron (罗浩霖) &nbsp;·&nbsp; Built with <span>AI</span></p>
+    </footer>
+
+  </main>
+
+  <!-- Three.js + Vanta.js (Birds) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.birds.min.js"></script>
+
+  <script>
+    // ── Vanta Birds ──────────────────────────────────────────────────
+    VANTA.BIRDS({
+      el: '#vanta-bg',
+      THREE: THREE,
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      backgroundColor: 0x07071a,
+      color1: 0x00f5ff,
+      color2: 0xbf00ff,
+      colorMode: 'variance',
+      birdSize: 1.4,
+      wingSpan: 28,
+      speedLimit: 3.5,
+      separation: 55,
+      alignment: 60,
+      cohesion: 55,
+      quantity: 3
+    });
+
+    // ── Scroll-reveal cards ──────────────────────────────────────────
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          const delay = (Array.from(
+            entry.target.parentElement.children
+          ).indexOf(entry.target)) * 120;
+          setTimeout(() => entry.target.classList.add('visible'), delay);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.card').forEach(card => io.observe(card));
+  </script>
+
+</body>
+</html>
