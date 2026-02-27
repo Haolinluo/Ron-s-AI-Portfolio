@@ -116,9 +116,10 @@
       align-items: center;
       justify-content: center;
     }
-    .avatar-svg {
+    .avatar-img {
       width: 100%;
       height: 100%;
+      object-fit: cover;
       border-radius: 50%;
       display: block;
     }
@@ -431,73 +432,7 @@
       <div class="avatar-wrapper">
         <div class="avatar-ring"></div>
         <div class="avatar-inner">
-          <svg class="avatar-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="bgGrad" cx="50%" cy="40%" r="60%">
-                <stop offset="0%"   stop-color="#1a0a2e"/>
-                <stop offset="100%" stop-color="#07071a"/>
-              </radialGradient>
-              <linearGradient id="faceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%"   stop-color="#c8a882"/>
-                <stop offset="100%" stop-color="#a07850"/>
-              </linearGradient>
-              <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%"   stop-color="#00f5ff" stop-opacity="0.9"/>
-                <stop offset="100%" stop-color="#bf00ff" stop-opacity="0.9"/>
-              </linearGradient>
-              <filter id="glow">
-                <feGaussianBlur stdDeviation="2.5" result="blur"/>
-                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-            </defs>
-
-            <!-- Background -->
-            <circle cx="60" cy="60" r="60" fill="url(#bgGrad)"/>
-
-            <!-- Subtle grid lines -->
-            <g stroke="#00f5ff" stroke-opacity="0.06" stroke-width="0.5">
-              <line x1="0"   y1="30"  x2="120" y2="30"/>
-              <line x1="0"   y1="60"  x2="120" y2="60"/>
-              <line x1="0"   y1="90"  x2="120" y2="90"/>
-              <line x1="30"  y1="0"   x2="30"  y2="120"/>
-              <line x1="60"  y1="0"   x2="60"  y2="120"/>
-              <line x1="90"  y1="0"   x2="90"  y2="120"/>
-            </g>
-
-            <!-- Shirt / body -->
-            <path d="M25,120 Q25,88 40,82 Q50,78 60,78 Q70,78 80,82 Q95,88 95,120 Z"
-                  fill="url(#shirtGrad)" opacity="0.95"/>
-
-            <!-- Neck -->
-            <rect x="53" y="66" width="14" height="16" rx="5" fill="url(#faceGrad)"/>
-
-            <!-- Head -->
-            <ellipse cx="60" cy="52" rx="20" ry="22" fill="url(#faceGrad)"/>
-
-            <!-- Hair -->
-            <ellipse cx="60" cy="32" rx="20" ry="10" fill="#1a0a2e"/>
-            <ellipse cx="60" cy="36" rx="20" ry="8"  fill="#2a1045"/>
-
-            <!-- Eyes -->
-            <ellipse cx="52" cy="50" rx="3.5" ry="3.8" fill="#1a0a2e"/>
-            <ellipse cx="68" cy="50" rx="3.5" ry="3.8" fill="#1a0a2e"/>
-            <!-- Eye shine -->
-            <circle  cx="53.5" cy="48.5" r="1.2" fill="white" opacity="0.8"/>
-            <circle  cx="69.5" cy="48.5" r="1.2" fill="white" opacity="0.8"/>
-
-            <!-- Nose -->
-            <path d="M58,54 Q60,58 62,54" stroke="#a07850" stroke-width="1.2"
-                  fill="none" stroke-linecap="round"/>
-
-            <!-- Smile -->
-            <path d="M52,60 Q60,66 68,60" stroke="#7a5030" stroke-width="1.5"
-                  fill="none" stroke-linecap="round"/>
-
-            <!-- Neon ring accent -->
-            <circle cx="60" cy="60" r="58" fill="none"
-                    stroke="url(#shirtGrad)" stroke-width="1" opacity="0.4"
-                    filter="url(#glow)"/>
-          </svg>
+          <img class="avatar-img" src="avatar.jpg" alt="Ron Luo" />
         </div>
       </div>
 
